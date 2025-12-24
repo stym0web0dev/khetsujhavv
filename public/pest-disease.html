@@ -348,7 +348,7 @@
                         const confidence = bestPrediction.probability.toFixed(2);
 
                         // Send diagnosis to backend to save and get remedy
-                        const response = await fetch('http://localhost:5000/api/pest', {
+                        const response = await fetch('/api/pest', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json'

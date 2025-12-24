@@ -404,7 +404,7 @@
 
         async function fetchPrices() {
             const city = document.getElementById('city-select').value;
-            let url = 'http://localhost:5000/api/market';
+            let url = '/api/market';
             if (city) {
                 url += `?city=${city}`;
             }

@@ -292,7 +292,7 @@
     <script>
         async function fetchWeather() {
             try {
-                const response = await fetch('http://localhost:5000/api/weather?city=Bhopal');
+                const response = await fetch('/api/weather?city=Bhopal');
                 const data = await response.json();
 
                 // Update Weather Data

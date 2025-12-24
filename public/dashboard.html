@@ -189,7 +189,7 @@
         // Fetch History
         async function loadHistory() {
             try {
-                const res = await fetch('http://localhost:5000/api/pest/history');
+                const res = await fetch('/api/pest/history');
                 const data = await res.json();
 
                 const list = document.getElementById('scan-history');

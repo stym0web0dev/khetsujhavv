@@ -272,7 +272,7 @@
     <script>
         async function fetchSchemes() {
             try {
-                const response = await fetch('http://localhost:5000/api/schemes');
+                const response = await fetch('/api/schemes');
                 const data = await response.json();
 
                 if (data.success && data.data.length > 0) {
