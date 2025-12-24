@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Weather & Irrigation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+        }
+
+        .sujhav {
+            color: #4ade80;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* New Section: Details Page */
+        #weather-details {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #weather-details h2 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+            margin-bottom: 40px;
+        }
+
+        .detail-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .detail-item {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(50% - 30px);
+            text-align: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .detail-item .icon {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .detail-item h3 {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            margin-top: 0;
+        }
+
+        .detail-item p {
+            margin: 0;
+        }
+
+        .alert-box {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .image-container {
+            margin-top: 50px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .detail-item {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="weather-details">
+        <div class="container">
+            <h2>Weather & Irrigation Alerts</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 50px;">Stay ahead of the weather and manage your water resources
+                effectively with our smart alerts and recommendations.</p>
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <i class="fas fa-sun icon"></i>
+                    <h3>Real-Time Weather Updates</h3>
+                    <div id="weather-data">
+                        <p>Loading weather data...</p>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Get minute-by-minute updates on local weather
+                        conditions.</p>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-hand-holding-water icon"></i>
+                    <h3>Smart Irrigation Suggestions</h3>
+                    <p>Our intelligent system uses weather forecasts and soil moisture data to advise you on the optimal
+                        time to irrigate.</p>
+                    <div class="alert-box" id="irrigation-alert">
+                        <p>Loading advice...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="image-container">
+                <h3>Visualizing Weather Forecasts</h3>
+                <p>The KhetSujhav app provides an easy-to-read, week-long weather forecast specifically for your
+                    location.</p>
+                <img src="aws-weather.webp" alt="KhetSujhav weather and irrigation app UI">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function fetchWeather() {
+            try {
+                const response = await fetch('http://localhost:5000/api/weather?city=Bhopal');
+                const data = await response.json();
+
+                // Update Weather Data
+                const weatherHTML = `
+                    <p><strong>Location:</strong> ${data.city}</p>
+                    <p><strong>Temperature:</strong> ${data.temperature}°C</p>
+                    <p><strong>Condition:</strong> ${data.description}</p>
+                    <p><strong>Humidity:</strong> ${data.humidity}%</p>
+                    <p><strong>Wind Speed:</strong> ${data.wind_speed} km/h</p>
+                `;
+                document.getElementById('weather-data').innerHTML = weatherHTML;
+
+                // Update Irrigation Alert based on weather
+                let advice = "Current conditions are stable. Follow standard irrigation schedule.";
+                if (data.description === 'Rainy' || data.humidity > 80) {
+                    advice = "💡 **Smart Alert:** Heavy moisture detected. Delay irrigation to prevent waterlogging.";
+                } else if (data.temperature > 30) {
+                    advice = "💡 **Smart Alert:** High temperature detected. Irrigate in the evening to reduce evaporation.";
+                }
+                document.getElementById('irrigation-alert').innerHTML = `<p>${advice}</p>`;
+
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                document.getElementById('weather-data').innerHTML = '<p style="color:red;">Failed to load weather data.</p>';
+            }
+        }
+
+        // Fetch weather on load
+        window.addEventListener('DOMContentLoaded', fetchWeather);
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

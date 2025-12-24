@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Advisory System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            /* Light green background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            /* Green accent */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #4CAF50;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* KhetSujhav Logo Specific Styles */
+        .logo-icon {
+            width: 50px;
+            /* Adjusted for header size */
+            height: 50px;
+            /* Adjusted for header size */
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+            /* A vibrant green */
+        }
+
+        .sujhav {
+            color: #4ade80;
+            /* A lighter green */
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/1500x800.png?text=Farming+Background') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Features Section */
+        #features {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #2e8b57;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .feature-item {
+            flex-basis: calc(33.333% - 20px);
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-item .icon {
+            font-size: 50px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            color: #4CAF50;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: #e6f5e6;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #2e8b57;
+        }
+
+        .testimonial-item {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: auto;
+            font-style: italic;
+        }
+
+        .testimonial-item p {
+            font-size: 1.1rem;
+        }
+
+        .testimonial-item small {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .feature-item {
+                flex-basis: 100%;
+            }
+
+            /* Mobile Nav */
+            .hamburger {
+                display: block;
+                cursor: pointer;
+            }
+
+            .hamburger div {
+                width: 25px;
+                height: 3px;
+                background-color: #333;
+                margin: 5px;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 92vh;
+                top: 75px;
+                background-color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 50%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                box-shadow: -2px 5px 10px rgba(0, 0, 0, 0.1);
+                padding-top: 30px;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+                opacity: 0;
+            }
+
+            .nav-active {
+                transform: translateX(0%);
+            }
+
+            @keyframes navLinkFade {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateX(0px);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500 hover:scale-105"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+                    stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#testimonials">Impact</a></li>
+                    <li id="auth-links" style="display: inline-flex; gap: 10px;">
+                        <!-- Dynamic Auth Links will be inserted here -->
+                        <a href="login.html" style="font-weight: 600;">Login</a>
+                        <a href="signup.html" class="btn" style="padding: 8px 15px;">Sign Up</a>
+                    </li>
+                </ul>
+                </ul>
+                <div class="hamburger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Empowering Farmers with Smart Technology</h1>
+            <p>Get personalized, data-driven advice to boost your crop yield and income. Farming made simple.</p>
+            <a href="signup.html" class="btn hero-btn" id="hero-cta">Get Started Today</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2>Our Core Features</h2>
+            <div class="feature-grid">
+
+                <div class="feature-item">
+                    <a href="crop-recommendations.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-lightbulb icon"></i>
+                        <h3>Crop Recommendations</h3>
+                        <p>Get data-driven suggestions on the best crops to grow based on your soil type and local
+                            climate.</p>
+                    </a>
+                </div>
+                <div class="feature-item">
+                    <a href="fertilizer-pesticide.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-flask icon"></i>
+                        <h3>Fertilizer & Pesticide Advice</h3>
+                        <p>Receive precise recommendations on the type and quantity of fertilizers and pesticides to use
+                            for your crops.</p>
+                    </a>
+                </div>
+                <div class="feature-item">
+                    <a href="weather-irrigation.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-cloud-sun-rain icon"></i>
+                        <h3>Weather & Irrigation Alerts</h3>
+                        <p>Get real-time weather forecasts and timely alerts to manage irrigation and protect your crops
+                            from extreme weather.</p>
+                    </a>
+                </div>
+
+                <div class="feature-item">
+                    <a href="pest-disease.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-bug icon"></i>
+                        <h3>Pest & Disease Detection</h3>
+                        <p>Simply take a picture of your plant to identify pests and diseases and get instant, effective
+                            remedies.</p>
+                    </a>
+                </div>
+
+                <div class="feature-item">
+                    <a href="market-advisory.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-chart-line icon"></i>
+                        <h3>Market Price Advisory</h3>
+                        <p>Stay informed with live market prices and trends to sell your crops at the best possible time
+                            and location.</p>
+                    </a>
+                </div>
+
+                <div class="feature-item">
+                    <a href="govt-schemes.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-piggy-bank icon"></i>
+                        <h3>Govt. Schemes & Subsidies</h3>
+                        <p>Access up-to-date information on government schemes and subsidies available for farmers in
+                            your region.</p>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>Stories of Success</h2>
+            <div class="testimonial-item">
+                <p>"Thanks to this app, my crop yield increased by 30%. The advice is timely and accurate. It has
+                    completely changed my farming approach."</p>
+                <small>- Ram Gopal, Farmer from Bhopal</small>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Smart Crop Advisory System. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scrolling Functionality
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Active Navigation Highlighting on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.href.includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Dynamic Auth Links
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const authContainer = document.getElementById('auth-links');
+            const heroCta = document.getElementById('hero-cta');
+
+            if (user) {
+                // User is logged in
+                authContainer.innerHTML = `
+                    <a href="dashboard.html" class="btn" style="background-color: #2e7d32; display: flex; align-items: center; gap: 5px;">
+                        <i class="fas fa-user-circle"></i> Dashboard
+                    </a>
+                `;
+
+                // Hide "Get Started" button
+                if (heroCta) heroCta.style.display = 'none';
+
+            } else {
+                // User is logged out (Default HTML is already set, but purely ensuring consistency)
+                authContainer.innerHTML = `
+                    <a href="login.html" style="font-weight: 600; margin-right: 15px;">Login</a>
+                    <a href="signup.html" class="btn" style="padding: 8px 15px;">Sign Up</a>
+                `;
+
+                // Show "Get Started" button
+                if (heroCta) heroCta.style.display = 'inline-block';
+            }
+        });
+        // Mobile Navigation Toggle
+        const navSlide = () => {
+            const burger = document.querySelector('.hamburger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            if (burger) {
+                burger.addEventListener('click', () => {
+                    // Toggle Nav
+                    nav.classList.toggle('nav-active');
+
+                    // Animate Links
+                    navLinks.forEach((link, index) => {
+                        if (link.style.animation) {
+                            link.style.animation = '';
+                        } else {
+                            link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                        }
+                    });
+
+                    // Burger Animation
+                    // burger.classList.toggle('toggle');
+                });
+            }
+        }
+
+        navSlide();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        // Auth Check
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #4CAF50;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-logout {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .history-section {
+            margin-top: 50px;
+        }
+
+        .history-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .history-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">KhetSujhav</div>
+        <div class="user-menu">
+            <span id="user-name" style="font-weight: 600;">User</span>
+            <a href="#" class="btn-logout" onclick="logout()">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-card">
+            <h2>Welcome back, <span id="welcome-name">Farmer</span>!</h2>
+            <p>Here is an overview of your farming activities today.</p>
+        </div>
+
+        <h3>Quick Actions</h3>
+        <div class="grid">
+            <a href="weather-irrigation.html" class="card">
+                <i class="fas fa-cloud-sun"></i>
+                <h3>Check Weather</h3>
+                <p>Live rain & wind updates</p>
+            </a>
+            <a href="pest-disease.html" class="card">
+                <i class="fas fa-bug"></i>
+                <h3>Scan Pest</h3>
+                <p>AI diagnosis & remedies</p>
+            </a>
+            <a href="market-advisory.html" class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Market Prices</h3>
+                <p>Latest mandi rates</p>
+            </a>
+            <a href="crop-recommendations.html" class="card">
+                <i class="fas fa-seedling"></i>
+                <h3>Crop Advisor</h3>
+                <p>AI Soil Analysis</p>
+            </a>
+            <a href="govt-schemes.html" class="card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Schemes</h3>
+                <p>Govt benefits for you</p>
+            </a>
+        </div>
+
+        <div class="history-section">
+            <h3>Recent Pest Scans</h3>
+            <div class="history-list" id="scan-history">
+                <p>Loading history...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set User Name
+        const userName = user.name.split(' ')[0];
+        document.getElementById('user-name').innerText = userName;
+        document.getElementById('welcome-name').innerText = userName;
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        // Fetch History
+        async function loadHistory() {
+            try {
+                const res = await fetch('http://localhost:5000/api/pest/history');
+                const data = await res.json();
+
+                const list = document.getElementById('scan-history');
+                if (data.success && data.data.length > 0) {
+                    list.innerHTML = '';
+                    data.data.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'history-item';
+                        div.innerHTML = `
+                            <div>
+                                <strong>${item.diagnosis}</strong><br>
+                                <span style="font-size:0.85rem; color:#666;">Confidence: ${(item.confidence * 100).toFixed(0)}%</span>
+                            </div>
+                            <span style="font-size:0.85rem; color:#888;">${new Date(item.createdAt).toLocaleDateString()}</span>
+                        `;
+                        list.appendChild(div);
+                    });
+                } else {
+                    list.innerHTML = '<p>No recent scans found.</p>';
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('scan-history').innerHTML = '<p>Could not load history.</p>';
+            }
+        }
+
+        loadHistory();
+    </script>
+</body>
+
+</html>

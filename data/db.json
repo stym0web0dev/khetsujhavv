@@ -1,0 +1,135 @@
+{
+  "market": [
+    {
+      "crop": "Wheat",
+      "price": 2125,
+      "market": "Azadpur Mandi",
+      "city": "Delhi",
+      "change": "+2%",
+      "date": "2025-12-23T17:43:31.196Z"
+    },
+    {
+      "crop": "Rice",
+      "price": 3500,
+      "market": "Vashi APMC",
+      "city": "Mumbai",
+      "change": "-1%",
+      "date": "2025-12-23T17:43:31.198Z"
+    },
+    {
+      "crop": "Maize",
+      "price": 1850,
+      "market": "Gultekdi",
+      "city": "Pune",
+      "change": "+0.5%",
+      "date": "2025-12-23T17:43:31.198Z"
+    },
+    {
+      "crop": "Soybean",
+      "price": 4200,
+      "market": "Indore Mandi",
+      "city": "Indore",
+      "change": "+1.5%",
+      "date": "2025-12-23T17:43:31.198Z"
+    },
+    {
+      "crop": "Mustard",
+      "price": 5400,
+      "market": "Jaipur Mandi",
+      "city": "Jaipur",
+      "change": "+3%",
+      "date": "2025-12-23T17:43:31.198Z"
+    },
+    {
+      "crop": "Tomato",
+      "price": 1200,
+      "market": "Karond Mandi",
+      "city": "Bhopal",
+      "change": "+5%",
+      "date": "2025-12-23T17:43:31.198Z"
+    },
+    {
+      "crop": "Onion",
+      "price": 2500,
+      "market": "Lasalgaon Mandi",
+      "city": "Nashik",
+      "change": "-2%",
+      "date": "2025-12-23T17:43:31.198Z"
+    }
+  ],
+  "users": [
+    {
+      "_id": "1766511959091",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123",
+      "createdAt": "2025-12-23T17:45:59.091Z"
+    },
+    {
+      "_id": "1766512493796",
+      "name": "ramgopal",
+      "email": "ramgopal@gmail.com",
+      "password": "Abc@1234",
+      "createdAt": "2025-12-23T17:54:53.796Z"
+    },
+    {
+      "_id": "1766512947124",
+      "name": "Ram",
+      "email": "ram@example.com",
+      "password": "1234",
+      "createdAt": "2025-12-23T18:02:27.124Z"
+    }
+  ],
+  "schemes": [
+    {
+      "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "description": "Financial benefit of Rs. 6000/- per year in three equal installments.",
+      "eligibility": "All landholding farmer families.",
+      "link": "https://pmkisan.gov.in/"
+    },
+    {
+      "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "description": "Insurance coverage and financial support to farmers in the event of failure of any of the notified crops.",
+      "eligibility": "Farmers growing notified crops in notified areas.",
+      "link": "https://pmfby.gov.in/"
+    },
+    {
+      "title": "Soil Health Card Scheme",
+      "description": "Government provides Soil Health Cards to farmers with crop-wise recommendations of nutrients.",
+      "eligibility": "All farmers.",
+      "link": "https://soilhealth.dac.gov.in/"
+    }
+  ],
+  "crops": [
+    {
+      "name": "Wheat",
+      "soil_type": "Loamy",
+      "season": "Rabi",
+      "advice": "Requires cool weather for growth and warm weather for ripening. Best sown in November.",
+      "imageUrl": "https://via.placeholder.com/150?text=Wheat"
+    },
+    {
+      "name": "Rice (Paddy)",
+      "soil_type": "Clayey",
+      "season": "Kharif",
+      "advice": "Requires plenty of water and hot, humid climate. Best sown in June-July.",
+      "imageUrl": "https://via.placeholder.com/150?text=Rice"
+    },
+    {
+      "name": "Cotton",
+      "soil_type": "Black",
+      "season": "Kharif",
+      "advice": "Requires frost-free season and moderate rainfall.",
+      "imageUrl": "https://via.placeholder.com/150?text=Cotton"
+    }
+  ],
+  "pest_reports": [
+    {
+      "_id": "1766513179891",
+      "diagnosis": "ringlet, ringlet butterfly",
+      "confidence": "0.20",
+      "remedy": "No specific remedy found for ringlet, ringlet butterfly. Ensure good soil health.",
+      "createdAt": "2025-12-23T18:06:19.891Z"
+    }
+  ]
+}

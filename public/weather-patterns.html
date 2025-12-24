@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Weather & Seasonal Advice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Page Specific */
+        .weather-card {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+
+        .weather-status {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .recommendation-box {
+            margin-top: 50px;
+        }
+
+        .crop-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .crop-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .crop-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .crop-card h3 {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .loading {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"
+                    stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1><span style="color: #16a34a;">Khet</span><span style="color: #4ade80;">Sujhav</span></h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="crop-recommendations.html">Back to Crops</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="weather-card">
+            <h2>Current Climate Analysis (Bhopal)</h2>
+            <div id="loading-weather" class="loading">Fetching current weather pattern...</div>
+
+            <div id="weather-data" style="display: none;">
+                <div class="weather-value" id="temp-display">--°C</div>
+                <div class="weather-status" id="weather-desc">--</div>
+                <div style="display: flex; justify-content: center; gap: 40px; color: #555;">
+                    <div><i class="fas fa-wind"></i> Wind: <span id="wind-display">--</span> km/h</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommendation-box" id="rec-box" style="display: none; text-align: center;">
+            <h2 style="color: #2e8b57;">Crops Suited for this Weather</h2>
+            <p id="rec-reason" style="margin-bottom: 20px; font-style: italic; color: #555;"></p>
+
+            <div class="crop-grid" id="crop-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function initPage() {
+            try {
+                // Fetch Real-time Weather
+                const response = await fetch('http://localhost:5000/api/weather');
+                const data = await response.json();
+
+                if (data.success) {
+                    const temp = data.data.temperature;
+                    const wind = data.data.wind_speed;
+                    const desc = data.data.condition;
+
+                    document.getElementById('loading-weather').style.display = 'none';
+                    document.getElementById('weather-data').style.display = 'block';
+
+                    document.getElementById('temp-display').innerText = `${temp}°C`;
+                    document.getElementById('wind-display').innerText = wind;
+                    document.getElementById('weather-desc').innerText = desc;
+
+                    // Generate Recommendations
+                    generateRecommendations(temp, desc);
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('loading-weather').innerText = "Failed to load weather data.";
+            }
+        }
+
+        function generateRecommendations(temp, condition) {
+            const box = document.getElementById('rec-box');
+            const grid = document.getElementById('crop-grid');
+            const reason = document.getElementById('rec-reason');
+
+            box.style.display = 'block';
+            grid.innerHTML = '';
+
+            let crops = [];
+            let reasonText = "";
+
+            if (temp > 28) {
+                // Hot Weather
+                reasonText = "Current conditions are Warm/Hot. Best suited for Kharif crops and drought-tolerant varieties.";
+                crops = [
+                    { name: "Cotton", img: "https://via.placeholder.com/150?text=Cotton" },
+                    { name: "Maize", img: "https://via.placeholder.com/150?text=Maize" },
+                    { name: "Millets", img: "https://via.placeholder.com/150?text=Millets" },
+                    { name: "Okra", img: "https://via.placeholder.com/150?text=Okra" }
+                ];
+            } else if (temp < 20) {
+                // Cool Weather
+                reasonText = "Current conditions are Cool. Ideal for Rabi crops.";
+                crops = [
+                    { name: "Wheat", img: "https://via.placeholder.com/150?text=Wheat" },
+                    { name: "Mustard", img: "https://via.placeholder.com/150?text=Mustard" },
+                    { name: "Chickpea", img: "https://via.placeholder.com/150?text=Chickpea" },
+                    { name: "Spinach", img: "https://via.placeholder.com/150?text=Spinach" }
+                ];
+            } else {
+                // Moderate
+                reasonText = "Moderate temperature. Suitable for a wide variety of vegetables and pulses.";
+                crops = [
+                    { name: "Rice (Paddy)", img: "https://via.placeholder.com/150?text=Rice" },
+                    { name: "Soybean", img: "https://via.placeholder.com/150?text=Soybean" },
+                    { name: "Tomato", img: "https://via.placeholder.com/150?text=Tomato" },
+                    { name: "Onion", img: "https://via.placeholder.com/150?text=Onion" }
+                ];
+            }
+
+            reason.innerText = reasonText;
+
+            crops.forEach(crop => {
+                const div = document.createElement('div');
+                div.className = 'crop-card';
+                div.innerHTML = `
+                    <img src="${crop.img}" alt="${crop.name}">
+                    <h3>${crop.name}</h3>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+
+</html>

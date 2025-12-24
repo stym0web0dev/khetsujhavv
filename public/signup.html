@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Farmer Sign-up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+        }
+
+        .sujhav {
+            color: #4ade80;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Sign-up Form Section */
+        #signup-form {
+            padding: 80px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            /* Adjust based on header/footer size */
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .form-card h2 {
+            font-size: 2rem;
+            color: #2e8b57;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4CAF50;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+                    <li><a href="#" class="btn download-btn">Download App</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="signup-form">
+        <div class="form-card">
+            <h2>Sign Up for KhetSujhav</h2>
+            <p style="color: #6b7280; margin-bottom: 25px;">Join our community of smart farmers and start boosting your
+                yield today!</p>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="e.g., Ram Gopal" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" placeholder="e.g., ramgopal@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g., 9876543210" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" placeholder="e.g., India" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" placeholder="e.g., Madhya Pradesh" required>
+                </div>
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <input type="text" id="district" name="district" placeholder="e.g., Bhopal" required>
+                </div>
+                <div class="form-group">
+                    <label for="tehsil">Tehsil</label>
+                    <input type="text" id="tehsil" name="tehsil" placeholder="e.g., Huzur" required>
+                </div>
+                <div class="form-group">
+                    <label for="village">Village</label>
+                    <input type="text" id="village" name="village" placeholder="e.g., Jatkhedi" required>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pin Code</label>
+                    <input type="text" id="pincode" name="pincode" placeholder="e.g., 462026" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="signup-btn">Sign Up</button>
+            </form>
+            <div id="message" style="margin-top: 15px; font-weight: bold;"></div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('signup-btn');
+            const msg = document.getElementById('message');
+
+            // Collect form data
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Basic validation
+            if (!fullName || !email || !password) {
+                msg.style.color = 'red';
+                msg.innerText = 'Please fill in all required fields.';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'Signing Up...';
+            msg.innerText = '';
+
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: fullName,
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    msg.style.color = 'green';
+                    msg.innerText = 'Registration Successful! Redirecting...';
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    msg.style.color = 'red';
+                    msg.innerText = data.message || 'Registration failed.';
+                    btn.disabled = false;
+                    btn.innerText = 'Sign Up';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                msg.style.color = 'red';
+                msg.innerText = 'Server error. Please try again later.';
+                btn.disabled = false;
+                btn.innerText = 'Sign Up';
+            }
+        });
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

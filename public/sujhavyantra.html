@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | SujhavYantra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+        .khet {
+            color: #16a34a;
+        }
+        .sujhav {
+            color: #4ade80;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            margin-left: 20px;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* New Page Specific Styles */
+        #yantra-details {
+            padding: 80px 0;
+            text-align: center;
+        }
+        #yantra-details h2 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+            margin-bottom: 40px;
+        }
+        #yantra-details p {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        .yantra-image-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .yantra-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .component-list {
+            text-align: left;
+            margin-top: 40px;
+        }
+        .component-list h3 {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .component-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .component-item:hover {
+            transform: translateY(-5px);
+        }
+        .component-icon {
+            font-size: 30px;
+            color: #4CAF50;
+        }
+        .component-text h4 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #2e8b57;
+        }
+        .component-text p {
+            margin: 0;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .component-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500 hover:scale-105" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+                    <li><a href="sujhavyantra.html" class="btn download-btn">SujhavYantra</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="yantra-details">
+        <div class="container">
+            <h2>Introducing the SujhavYantra</h2>
+            <p>The JhuavYantra is our all-in-one smart device designed to collect precise, real-time data from your fields, providing the foundation for all our intelligent crop advisory services.</p>
+            
+            <div class="yantra-image-container">
+                <img src="sujhavyantra.jpeg" alt="Diagram of the JhuavYantra device with all its components labeled.">
+            </div>
+
+            <div class="component-list">
+                <h3>Key Components and Functions</h3>
+                
+                <div class="component-item">
+                    <i class="fas fa-cloud-showers-heavy component-icon"></i>
+                    <div class="component-text">
+                        <h4>Tipping Bucket Rain Gauge</h4>
+                        <p>This sensor accurately measures rainfall in your specific location, providing real-time data for smart irrigation planning and flood alerts.</p>
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <i class="fas fa-thermometer-half component-icon"></i>
+                    <div class="component-text">
+                        <h4>Temperature and Humidity Sensor</h4>
+                        <p>It records the air temperature and humidity around your crops, helping to predict conditions for disease outbreaks and providing crucial data for daily weather forecasts.</p>
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <i class="fas fa-solar-panel component-icon"></i>
+                    <div class="component-text">
+                        <h4>Solar Panel</h4>
+                        <p>The device is entirely **self-sufficient**, powered by a solar panel that charges its battery, ensuring continuous operation without external power sources.</p>
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <i class="fas fa-leaf component-icon"></i>
+                    <div class="component-text">
+                        <h4>Leaf Temperature, Wetness Sensor</h4>
+                        <p>This sensor measures the **temperature and moisture on plant leaves**, which is critical for early detection of fungal diseases and pests that thrive in specific conditions.</p>
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <i class="fas fa-database component-icon"></i>
+                    <div class="component-text">
+                        <h4>Data Logger</h4>
+                        <p>The data logger is the central processing unit that **collects, stores, and transmits all sensor data** to the cloud, making it accessible to you through the KhetSujhav app.</p>
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <i class="fas fa-water component-icon"></i>
+                    <div class="component-text">
+                        <h4>TDR Soil Moisture, Temperature, Conductivity Sensor</h4>
+                        <p>Placed in the soil, this sensor provides detailed insights into **soil moisture levels, temperature, and electrical conductivity**, which is vital for precise irrigation and fertilizer management.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

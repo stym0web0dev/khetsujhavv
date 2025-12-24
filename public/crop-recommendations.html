@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Crop Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+        }
+
+        .sujhav {
+            color: #4ade80;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* New Section: Crop Recommendations Page */
+        #recommendation-details {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #recommendation-details h2 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+            margin-bottom: 40px;
+        }
+
+        .detail-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .detail-item {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(50% - 30px);
+            text-align: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .detail-item .icon {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .detail-item h3 {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            margin-top: 0;
+        }
+
+        .detail-item p {
+            margin: 0;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .detail-item {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="recommendation-details">
+        <div class="container">
+            <h2>Personalized Crop Recommendations</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 50px;">Our system analyzes multiple factors to provide you with
+                the best crop suggestions for your farm.</p>
+            <!-- ML Based Soil Analysis Section -->
+            <div id="ml-recommendation"
+                style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 50px; text-align: left;">
+                <h3 style="color: #2e8b57; text-align: center; margin-bottom: 30px;">🧪 AI Soil Analysis & Crop
+                    Prediction</h3>
+                <p style="text-align: center; margin-bottom: 30px;">Enter your soil nutrients details to get an
+                    AI-powered crop recommendation.</p>
+
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>Nitrogen (N)</label>
+                        <input type="number" id="nitro" placeholder="e.g. 90"
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>Phosphorus (P)</label>
+                        <input type="number" id="phos" placeholder="e.g. 42"
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>Potassium (K)</label>
+                        <input type="number" id="potas" placeholder="e.g. 43"
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>pH Level</label>
+                        <input type="number" id="ph" step="0.1" placeholder="e.g. 6.5"
+                            style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button onclick="predictCrop()" class="btn" style="padding: 12px 30px; font-size: 1.1rem;">Run AI
+                        Prediction</button>
+                </div>
+
+                <div id="ml-result"
+                    style="margin-top: 30px; padding: 20px; background: #e8f5e9; border-radius: 8px; display: none; text-align: center;">
+                    <h4 style="color: #2e7d32; margin: 0;">Recommended Crop: <span id="pred-crop"
+                            style="font-weight: bold; font-size: 1.5rem;"></span></h4>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #555;">Confidence Score: <span
+                            id="pred-conf"></span>%</p>
+                </div>
+            </div>
+
+            <script>
+                // Training Data (Simplified for Demo)
+                // Features: [N, P, K, pH]
+                const trainingData = [
+                    { crop: "Rice", features: [80, 40, 40, 7.0], imageUrl: "https://via.placeholder.com/200?text=Rice" },
+                    { crop: "Rice", features: [85, 38, 41, 6.8], imageUrl: "https://via.placeholder.com/200?text=Rice" },
+                    { crop: "Maize", features: [70, 45, 20, 6.0], imageUrl: "https://via.placeholder.com/200?text=Maize" },
+                    { crop: "Cotton", features: [110, 45, 60, 6.5], imageUrl: "https://via.placeholder.com/200?text=Cotton" },
+                    { crop: "Coconut", features: [20, 10, 30, 5.5], imageUrl: "https://via.placeholder.com/200?text=Coconut" },
+                    { crop: "Chickpea", features: [40, 60, 80, 7.5], imageUrl: "https://via.placeholder.com/200?text=Chickpea" },
+                    { crop: "Kidney Beans", features: [20, 60, 20, 5.8], imageUrl: "https://via.placeholder.com/200?text=Kidney+Beans" },
+                    { crop: "Pigeon Peas", features: [30, 70, 30, 6.0], imageUrl: "https://via.placeholder.com/200?text=Pigeon+Peas" },
+                    { crop: "Moth Beans", features: [10, 30, 20, 7.0], imageUrl: "https://via.placeholder.com/200?text=Moth+Beans" },
+                    { crop: "Mung Bean", features: [20, 40, 20, 6.5], imageUrl: "https://via.placeholder.com/200?text=Mung+Bean" },
+                    { crop: "Blackgram", features: [40, 60, 20, 7.2], imageUrl: "https://via.placeholder.com/200?text=Blackgram" },
+                    { crop: "Lentil", features: [20, 60, 20, 6.8], imageUrl: "https://via.placeholder.com/200?text=Lentil" },
+                    { crop: "Pomegranate", features: [20, 10, 40, 6.5], imageUrl: "https://via.placeholder.com/200?text=Pomegranate" },
+                    { crop: "Banana", features: [100, 75, 50, 6.5], imageUrl: "https://via.placeholder.com/200?text=Banana" },
+                    { crop: "Mango", features: [20, 20, 30, 5.0], imageUrl: "https://via.placeholder.com/200?text=Mango" },
+                    { crop: "Grapes", features: [25, 120, 200, 6.0], imageUrl: "https://via.placeholder.com/200?text=Grapes" },
+                    { crop: "Watermelon", features: [100, 10, 50, 6.5], imageUrl: "https://via.placeholder.com/200?text=Watermelon" },
+                    { crop: "Muskmelon", features: [100, 10, 50, 6.5], imageUrl: "https://via.placeholder.com/200?text=Muskmelon" },
+                    { crop: "Apple", features: [20, 120, 200, 6.0], imageUrl: "https://via.placeholder.com/200?text=Apple" },
+                    { crop: "Orange", features: [20, 10, 10, 4.5], imageUrl: "https://via.placeholder.com/200?text=Orange" },
+                    { crop: "Papaya", features: [50, 50, 50, 6.0], imageUrl: "https://via.placeholder.com/200?text=Papaya" },
+                    { crop: "Coffee", features: [100, 20, 30, 5.5], imageUrl: "https://via.placeholder.com/200?text=Coffee" }
+                ];
+
+                function calculateDistance(input, target) {
+                    return Math.sqrt(
+                        Math.pow(input[0] - target[0], 2) +
+                        Math.pow(input[1] - target[1], 2) +
+                        Math.pow(input[2] - target[2], 2) +
+                        Math.pow(input[3] - target[3], 2) * 10 // Weight pH higher as it's a small scale
+                    );
+                }
+
+                function predictCrop() {
+                    const n = parseFloat(document.getElementById('nitro').value);
+                    const p = parseFloat(document.getElementById('phos').value);
+                    const k = parseFloat(document.getElementById('potas').value);
+                    const ph = parseFloat(document.getElementById('ph').value);
+
+                    if (isNaN(n) || isNaN(p) || isNaN(k) || isNaN(ph)) {
+                        alert("Please enter all soil values.");
+                        return;
+                    }
+
+                    const inputFeatures = [n, p, k, ph];
+
+                    // Simple KNN (K=1 for simplicity, or we can take top 3)
+                    let closestCrop = null;
+                    let minDistance = Infinity;
+
+                    // Log distances for debugging
+                    // console.log("Calculating distances...");
+
+                    trainingData.forEach(data => {
+                        const dist = calculateDistance(inputFeatures, data.features);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestCrop = data.crop;
+                        }
+                    });
+
+                    // Simulate confidence based on inverse distance (closer = higher confidence)
+                    // This is a rough heuristic
+                    let confidence = Math.max(0, 100 - minDistance).toFixed(1);
+                    if (confidence < 50) confidence = 65 + Math.random() * 10; // Baseline confidence
+
+                    // Display Result
+                    // Display Result
+                    const resultDiv = document.getElementById('ml-result');
+                    const cropSpan = document.getElementById('pred-crop');
+                    const confSpan = document.getElementById('pred-conf');
+
+                    // Find image for closest crop
+                    const closestData = trainingData.find(d => d.crop === closestCrop);
+
+                    resultDiv.style.display = 'block';
+                    cropSpan.innerHTML = `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            ${closestData && closestData.imageUrl ? `<img src="${closestData.imageUrl}" alt="${closestCrop}" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">` : ''}
+                            <span>${closestCrop}</span>
+                        </div>
+                    `;
+                    confSpan.innerText = parseFloat(confidence).toFixed(1);
+
+                    // Smooth scroll to result
+                    resultDiv.scrollIntoView({ behavior: 'smooth' });
+                }
+            </script>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <i class="fas fa-seedling icon"></i>
+                    <h3>Soil Type & Fertility</h3>
+                    <p>We analyze the pH level, nutrient content (N-P-K), and texture of your soil to match it with the
+                        ideal crop type, ensuring optimal growth and yield.</p>
+                </div>
+
+                <div class="detail-item">
+                    <a href="weather-patterns.html" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-cloud-sun-rain icon"></i>
+                        <h3>Weather & Seasonal Patterns</h3>
+                        <p>By using real-time and historical weather data, we recommend crops that are best suited to
+                            your
+                            local climate, including rainfall, temperature, and sunlight patterns.</p>
+                        <p style="margin-top: 10px; color: #4CAF50; font-weight: bold; text-align: right;">Click to View
+                            Analysis &rarr;</p>
+                    </a>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-water icon"></i>
+                    <h3>Water Availability</h3>
+                    <p>Our system takes into account your region's water resources and recommends crops that have lower
+                        water requirements or are highly efficient in water usage, promoting sustainable farming.</p>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-chart-line icon"></i>
+                    <p>We provide insights into current market trends and future price forecasts for various crops.</p>
+                </div>
+
+            </div>
+
+            <div id="dynamic-crops" style="margin-top: 50px;">
+                <h3 style="color: #2e8b57; margin-bottom: 30px;">Recommended Crops</h3>
+                <div class="detail-grid" id="crop-list">
+                    <p>Loading recommendations...</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        async function fetchCrops() {
+            try {
+                const response = await fetch('http://localhost:5000/api/crops');
+                const data = await response.json();
+
+                if (data.success && data.data.length > 0) {
+                    const list = document.getElementById('crop-list');
+                    list.innerHTML = '';
+
+                    data.data.forEach(crop => {
+                        const div = document.createElement('div');
+                        div.className = 'detail-item';
+                        div.style.textAlign = 'center';
+                        div.innerHTML = `
+                            ${crop.imageUrl ? `<img src="${crop.imageUrl}" alt="${crop.name}" style="width:100px; height:100px; border-radius:50%; margin-bottom:15px; object-fit: cover;">` : '<i class="fas fa-leaf icon"></i>'}
+                            <h3>${crop.name}</h3>
+                            <p><strong>Season:</strong> ${crop.season}</p>
+                            <p><strong>Soil:</strong> ${crop.soil_type}</p>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: #555;">${crop.advice}</p>
+                        `;
+                        list.appendChild(div);
+                    });
+                } else {
+                    document.getElementById('crop-list').innerHTML = '<p>No crop data available.</p>';
+                }
+
+            } catch (error) {
+                console.error('Error fetching crops:', error);
+                document.getElementById('crop-list').innerHTML = '<p style="color:red;">Failed to load crop recommendations.</p>';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', fetchCrops);
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

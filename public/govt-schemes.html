@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Government Schemes & Subsidies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+        }
+
+        .sujhav {
+            color: #4ade80;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* New Section: Details Page */
+        #schemes-details {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #schemes-details h2 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+            margin-bottom: 40px;
+        }
+
+        .detail-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .detail-item {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(50% - 30px);
+            text-align: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .detail-item .icon {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .detail-item h3 {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            margin-top: 0;
+        }
+
+        .detail-item p {
+            margin: 0;
+        }
+
+        .scheme-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .scheme-list li {
+            background-color: #e6f5e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .detail-item {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="schemes-details">
+        <div class="container">
+            <h2>Government Schemes & Subsidies</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 50px;">Stay informed about the latest government initiatives and
+                financial support available for farmers.</p>
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <i class="fas fa-hand-holding-usd icon"></i>
+                    <h3>Access to Financial Support</h3>
+                    <p>Our app provides up-to-date information on ongoing and new government schemes. We simplify
+                        complex details so you can easily understand the eligibility criteria and application process
+                        for various financial benefits.</p>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-tractor icon"></i>
+                    <h3>Key Scheme Information</h3>
+                    <p>Get essential information about a variety of government programs designed to support agriculture.
+                    </p>
+                    <ul class="scheme-list" id="scheme-list">
+                        <li>Loading schemes...</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function fetchSchemes() {
+            try {
+                const response = await fetch('http://localhost:5000/api/schemes');
+                const data = await response.json();
+
+                if (data.success && data.data.length > 0) {
+                    const list = document.getElementById('scheme-list');
+                    list.innerHTML = '';
+
+                    data.data.forEach(scheme => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <strong style="font-size: 1.1rem; color: #2e7d32;">${scheme.title}</strong>
+                            <p style="margin: 5px 0 10px 0;">${scheme.description}</p>
+                            ${scheme.eligibility ? `<p style="font-size: 0.9rem;"><em>Eligibility: ${scheme.eligibility}</em></p>` : ''}
+                            ${scheme.link ? `<a href="${scheme.link}" target="_blank" style="color: #1565c0; text-decoration: none;">View Details &rarr;</a>` : ''}
+                        `;
+                        list.appendChild(li);
+                    });
+                } else {
+                    document.getElementById('scheme-list').innerHTML = '<li>No schemes available at the moment.</li>';
+                }
+
+            } catch (error) {
+                console.error('Error fetching schemes:', error);
+                document.getElementById('scheme-list').innerHTML = '<li style="color:red;">Failed to load schemes.</li>';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', fetchSchemes);
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

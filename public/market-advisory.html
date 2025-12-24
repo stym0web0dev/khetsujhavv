@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhetSujhav | Market Price Advisory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles - Shared with main page */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation - Shared with main page */
+        header {
+            background-color: #fff;
+            color: #333;
+            padding: 1rem 0;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.5s;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .khet {
+            color: #16a34a;
+        }
+
+        .sujhav {
+            color: #4ade80;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        /* New Section: Details Page */
+        #market-details {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #market-details h2 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+            margin-bottom: 40px;
+        }
+
+        .detail-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .detail-item {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(50% - 30px);
+            text-align: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .detail-item .icon {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .detail-item h3 {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            margin-top: 0;
+        }
+
+        .detail-item p {
+            margin: 0;
+        }
+
+        .price-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer - Shared with main page */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .detail-item {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <svg class="logo-icon transition-transform duration-500" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="50" cy="35" r="20" fill="#facc15" stroke="none" />
+                    <path d="M50 15V5M50 65V55M25 40h-10M75 40h10" stroke="#facc15" stroke-width="4" />
+                    <path d="M55 45 Q 65 60 55 80 C 45 80 35 60 45 45 Z" fill="#4ade80" stroke="none" />
+                    <path d="M45 75 L 40 90" stroke="#4a5a22" stroke-width="4" />
+                    <path d="M40 90 Q 50 95 60 90" stroke="#4a5a22" stroke-width="4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>
+                        <span class="khet">Khet</span><span class="sujhav">Sujhav</span>
+                    </h1>
+                    <p>Cultivating Growth, Guiding Farmers</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#testimonials">Impact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="market-details">
+        <div class="container">
+            <h2>Market Price Advisory</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 50px;">Get real-time market data to sell your produce at the
+                best possible price and time.</p>
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <i class="fas fa-chart-bar icon"></i>
+                    <h3>Latest Mandi Prices</h3>
+                    <p>We provide **live market prices (mandi rates)** for a wide range of crops from nearby and
+                        regional markets.</p>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="city-select" style="font-weight: bold; color: #4CAF50;">Select City:</label>
+                        <select id="city-select" onchange="fetchPrices()"
+                            style="padding: 8px; border-radius: 5px; border: 1px solid #ddd; margin-left: 10px;">
+                            <option value="">All Cities</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Indore">Indore</option>
+                            <option value="Jaipur">Jaipur</option>
+                            <option value="Bhopal">Bhopal</option>
+                            <option value="Nashik">Nashik</option>
+                        </select>
+                    </div>
+
+                    <ul class="price-list" id="price-list">
+                        <li>Loading prices...</li>
+                    </ul>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-handshake icon"></i>
+                    <h3>Strategic Selling Suggestions manually</h3>
+                    <p>Our system analyzes **price trends** and **market demand** to give you strategic advice. Instead
+                        of selling immediately, you might get a suggestion like: "Current potato prices are low. A price
+                        increase is expected in 2 weeks due to demand from a nearby festival. Consider storing your crop
+                        for a higher profit."</p>
+                </div>
+
+                <div class="detail-item" style="flex-basis: 100%; border: 2px solid #4CAF50; background: #f9fff9;">
+                    <i class="fas fa-brain icon" style="color: #2e7d32;"></i>
+                    <h3 style="color: #2e7d32;">🤖 AI Strategic Selling Advisor</h3>
+                    <p>Get a personalized recommendation on whether to SELL NOW or HOLD based on seasonal trends.</p>
+
+                    <div
+                        style="margin-top: 20px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+                        <label style="font-weight: bold;">Select Crop:</label>
+                        <select id="advise-crop"
+                            style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                            <option value="">-- Choose Crop --</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="maize">Maize</option>
+                            <option value="soybean">Soybean</option>
+                            <option value="mustard">Mustard</option>
+                            <option value="onion">Onion</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="potato">Potato</option>
+                        </select>
+
+                        <button class="btn" onclick="getSellingAdvice()" style="width: 100%;">Analyze Trend</button>
+                    </div>
+
+                    <div id="advice-result"
+                        style="margin-top: 25px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none;">
+                        <h4 id="advice-title" style="margin: 0; font-size: 1.3rem;"></h4>
+                        <p id="advice-desc" style="margin-top: 10px;"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function getSellingAdvice() {
+            const crop = document.getElementById('advise-crop').value;
+            const resultDiv = document.getElementById('advice-result');
+            const title = document.getElementById('advice-title');
+            const desc = document.getElementById('advice-desc');
+
+            if (!crop) {
+                alert("Please select a crop.");
+                return;
+            }
+
+            const currentMonth = new Date().getMonth(); // 0 = Jan, 11 = Dec
+            let recommendation = "";
+            let reason = "";
+            let color = "";
+
+            // Simplified Expert Logic (Seasonality)
+            // Month is 0-indexed (0=Jan, 11=Dec)
+
+            // Logic: 
+            // - Sell when demand > supply (Off-season or Festivals).
+            // - Hold when supply is high (Harvest time).
+
+            switch (crop) {
+                case 'wheat': // Harvest: Apr (3). Lean: Dec-Jan (11,0).
+                    if (currentMonth >= 2 && currentMonth <= 4) { // Mar-May (Harvest)
+                        recommendation = "HOLD (Store)";
+                        reason = "Harvest season is ongoing, causing a supply surplus. Prices are currently low. Store for 3-4 months if possible.";
+                        color = "#fbc02d"; // Yellow
+                    } else {
+                        recommendation = "SELL NOW";
+                        reason = "Prices are stable or rising. Good time to liquidate inventory.";
+                        color = "#2e7d32"; // Green
+                    }
+                    break;
+
+                case 'rice': // Harvest: Oct-Nov. Lean: Jun-Jul.
+                    if (currentMonth >= 9 && currentMonth <= 11) { // Oct-Dec
+                        recommendation = "HOLD (Wait)";
+                        reason = "Fresh arrival in mandis is depressing prices. Wait for January.";
+                        color = "#fbc02d";
+                    } else {
+                        recommendation = "SELL NOW";
+                        reason = "Demand is steady. Selling now ensures good returns.";
+                        color = "#2e7d32";
+                    }
+                    break;
+
+                case 'onion': // Highly Volatile. Peak: Oct/Nov. Low: May.
+                    if (currentMonth >= 8 && currentMonth <= 10) { // Sep-Nov
+                        recommendation = "SELL NOW (Peak!)";
+                        reason = "Prices historically peak in this season due to lower supply before new harvest.";
+                        color = "#d32f2f"; // Red/Urgent
+                    } else if (currentMonth >= 3 && currentMonth <= 5) {
+                        recommendation = "HOLD";
+                        reason = "Rabi harvest arrival. Prices are rock bottom.";
+                        color = "#fbc02d";
+                    } else {
+                        recommendation = "SELL";
+                        reason = "Moderate prices. Safe to sell.";
+                        color = "#2e7d32";
+                    }
+                    break;
+
+                case 'tomato':
+                    recommendation = "SELL IMMEDIATELY";
+                    reason = "Perishable crop. Unless you have cold storage, holding entails high risk of spoilage.";
+                    color = "#2e7d32";
+                    break;
+
+                default:
+                    recommendation = "MARKET NEUTRAL";
+                    reason = "Prices are trading within normal range. Sell based on your cash flow needs.";
+                    color = "#1976d2"; // Blue
+            }
+
+            resultDiv.style.display = 'block';
+            title.innerHTML = `Recommendation: <span style="color: ${color}">${recommendation}</span>`;
+            desc.innerText = reason;
+        }
+
+        async function fetchPrices() {
+            const city = document.getElementById('city-select').value;
+            let url = 'http://localhost:5000/api/market';
+            if (city) {
+                url += `?city=${city}`;
+            }
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success && data.data.length > 0) {
+                    const list = document.getElementById('price-list');
+                    list.innerHTML = ''; // Clear loading message
+
+                    data.data.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'price-item';
+                        li.innerHTML = `
+                            <span><strong>${item.market}:</strong></span>
+                            <span>${item.crop}: ₹${item.price}/quintal <small style="color:${item.change.startsWith('+') ? 'green' : 'red'}">(${item.change})</small></span>
+                        `;
+                        list.appendChild(li);
+                    });
+                } else {
+                    document.getElementById('price-list').innerHTML = '<li>No market data available.</li>';
+                }
+
+            } catch (error) {
+                console.error('Error fetching market prices:', error);
+                document.getElementById('price-list').innerHTML = '<li style="color:red;">Failed to load prices.</li>';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', fetchPrices);
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KhetSujhav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
